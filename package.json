@@ -14,6 +14,7 @@
   "dependencies": {
     "@rescript/react": "^0.15.0",
     "bootstrap": "^5.3.8",
+    "ohm-js": "^17.5.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "rescript": "^12.3.0"
