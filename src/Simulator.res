@@ -124,46 +124,72 @@ let make = () => {
   <table id="main-table">
   <tbody>
   <tr>
+
   <td>
-   <div>
-   <select defaultValue="empty.sv" onChange={ handle_template_change }>
-    { React.array(templates) }
-   </select>
-   </div>
-   <div>
-   <textarea rows={20} cols={60} value={ parseState } onChange={ handle_parse_change } />
-   </div>
-   <div>
-   <button onClick={ handle_parse }>{React.string("Parse")}</button>
+   <div className="card border-warning h-100">
+    <div className="card-header text-bg-warning">{ React.string("Verilog source") }</div>
+    <div className="card-body">
+     <div className="mb-2">
+     <select className="form-select" defaultValue="empty.sv" onChange={ handle_template_change }>
+      { React.array(templates) }
+     </select>
+     </div>
+     <div className="mb-2">
+     <textarea className="form-control font-monospace" rows={20} cols={70} value={ parseState } onChange={ handle_parse_change } />
+     </div>
+     <div>
+     <button className="btn btn-warning" onClick={ handle_parse }>{React.string("Parse")}</button>
+     </div>
+    </div>
    </div>
   </td>
-  <td><p id="code-render-title">{ React.string("Normalised Verilog module:") }</p><div id="code-render">{ Pp.vmodule_str(state.vmodule, state.proc_env) }</div></td>
+
   <td>
-   <p id="simulation-time" onClick={ handle_time } className={ className_wrapper(time_active(state)) }>
-     { React.string("Simulation time: " ++ Belt.Int.toString(state.time)) }
-   </p>
-
-   <p>{ React.string("Status: " ++ status_str(state.status)) }</p>
-
-   <p>{ React.string("Environment:") }</p>
-   <ul>{ React.array(env) }</ul>
-
-   <p>{ React.string("Drivers (continuous assignments):") }</p>
-   <ul>{ React.array(cont_env) }</ul>
-
-   <p>{ React.string("Processes:") }</p>
-   <ol>{ React.array(proc_env) }</ol>
-
-   <p>{ React.string("Events:") }</p>
-   <ul>{ React.array(events) }</ul>
-
-   <p>{ React.string("Monitor:") }</p>
-   <p>{ monitor }</p>
+   <div className="card border-info h-100">
+    <div className="card-header text-bg-info">{ React.string("Normalised Verilog module") }</div>
+    <div className="card-body">
+     <div id="code-render">{ Pp.vmodule_str(state.vmodule, state.proc_env) }</div>
+    </div>
+   </div>
   </td>
+
   <td>
-   <p id="output">{ React.string("Output:") }</p>
-   <pre>{ React.string(state.output) }</pre>
+   <div className="card border-primary h-100">
+    <div className="card-header text-bg-primary">{ React.string("Simulator state") }</div>
+    <div className="card-body">
+     <p id="simulation-time" onClick={ handle_time } className={ className_wrapper(time_active(state)) }>
+       { React.string("Simulation time: " ++ Belt.Int.toString(state.time)) }
+     </p>
+
+     <p>{ React.string("Status: " ++ status_str(state.status)) }</p>
+
+     <p>{ React.string("Environment:") }</p>
+     <ul>{ React.array(env) }</ul>
+
+     <p>{ React.string("Drivers (continuous assignments):") }</p>
+     <ul>{ React.array(cont_env) }</ul>
+
+     <p>{ React.string("Processes:") }</p>
+     <ol>{ React.array(proc_env) }</ol>
+
+     <p>{ React.string("Events:") }</p>
+     <ul>{ React.array(events) }</ul>
+
+     <p>{ React.string("Monitor:") }</p>
+     <p>{ monitor }</p>
+    </div>
+   </div>
   </td>
+
+  <td>
+   <div className="card border-success h-100">
+    <div className="card-header text-bg-success">{ React.string("Output") }</div>
+    <div className="card-body">
+     <pre>{ React.string(state.output) }</pre>
+    </div>
+   </div>
+  </td>
+
   </tr>
   </tbody>
   </table>

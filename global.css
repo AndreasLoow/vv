@@ -1,0 +1,77 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* VV-specific styles. Everything below overrides or supplements Bootstrap. */
+
+/* Layout table. The cards live inside the cells, so the cells themselves
+   only provide the grid -- `separate` + border-spacing supplies the gutters
+   (and the outer margin, since Bootstrap zeroes the body margin). */
+#main-table {
+ border-collapse: separate;
+ border-spacing: 1rem;
+}
+
+/* The `height:1px` is deliberate, not a typo. A cell can never be smaller
+   than its content, so the row still sizes to the tallest card -- but the
+   declared height makes the cell *definite*, which is what lets the card's
+   `h-100` resolve and stretch to fill it. `height:100%` does not work here:
+   the table has no definite height, so it computes back to `auto`. */
+#main-table > tbody > tr > td {
+ padding: 0;
+ vertical-align: top;
+ height: 1px;
+}
+
+/* Bootstrap's .form-control forces width:100%, which both ignores `cols`
+   and defeats the browser's drag-resize handle. Sizing the textarea
+   intrinsically instead lets it set the width of the first column, and
+   lets the user drag it wider. */
+#main-table textarea.form-control {
+ width: auto;
+ resize: both;
+}
+
+/* Bootstrap sets `code` and `pre` to .875em because monospace faces read
+   optically larger than the UI font at the same nominal size. Its
+   `.font-monospace` utility only sets the family, so these two have to opt
+   into the size themselves -- otherwise they sit at 1rem and look oversized
+   next to the <pre> in the Output card, which Bootstrap styles directly. */
+#main-table textarea.form-control,
+#code-render {
+ font-size: .875em;
+}
+
+/* The normalised-module rendering is preformatted text built from React
+   nodes, so it needs explicit monospace + whitespace handling. */
+#code-render {
+ font-family: var(--bs-font-monospace);
+ white-space: pre;
+}
+
+.comment {
+ color: grey;
+}
+
+/* The process list is numbered and sits flush left, unlike Bootstrap's
+   default list indentation. */
+ol {
+ list-style-position: inside;
+ padding-left: 0;
+}
+
+/* Clickable simulation steps. Not related to Bootstrap's own `.active`,
+   which only applies inside nav/list-group/pagination components. */
+.active, .active-span {
+ color: var(--bs-link-color);
+}
+
+.active:hover, .active-span:hover span {
+ cursor: pointer;
+}
+
+.multistep {
+ margin-left: 0.25em;
+}
+
+#simulation-time {
+ margin-top: 0;
+}
