@@ -63,5 +63,5 @@ let str_to_proc_type = (pt) =>
  | "always_latch" => ProcAlways(AlwaysLatch)
  | "always_ff" => ProcAlways(AlwaysFf)
  | "final" => ProcFinal
- | _ => Js.Exn.raiseError("impossible proc type")
+ | _ => JsError.throwWithMessage("impossible proc type")
 }

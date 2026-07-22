@@ -6,7 +6,7 @@ exception ElaboratorError(string)
 let dest_ExpVar = (e) =>
  switch e {
  | ExpVar(var) => var
- | _ => raise(ElaboratorError("Expected data reference, found: " ++ Pp.exp_str(e)))
+ | _ => throw(ElaboratorError("Expected data reference, found: " ++ Pp.exp_str(e)))
 }
 
 // Data object data
@@ -36,25 +36,25 @@ let empty_state =
 
 // Inefficient but modules generally small so OK for now
 let log = (s, tl) =>
- {...s, out: Js.Array2.concat(s.out, [tl]) }
+ {...s, out: Array.concat(s.out, [tl]) }
 
 let check_decl = (s, var) =>
  if (Belt.Map.String.has(s.env, var)) {
   ()
  } else {
-  raise(ElaboratorError("Undefined reference: " ++ var))
+  throw(ElaboratorError("Undefined reference: " ++ var))
  }
 
 let check_var = (s, var) =>
  switch Belt.Map.String.get(s.env, var) {
  | Some(TVar(_)) => ()
- | _ => raise(ElaboratorError("Undefined var: " ++ var))
+ | _ => throw(ElaboratorError("Undefined var: " ++ var))
 }
 
 let check_net = (s, net) =>
  switch Belt.Map.String.get(s.env, net) {
  | Some(TNet) => ()
- | _ => raise(ElaboratorError("Undefined net: " ++ net))
+ | _ => throw(ElaboratorError("Undefined net: " ++ net))
 }
 
 let rec check_exp = (s, e) =>
@@ -92,7 +92,7 @@ let check_out_arg = (s, oa) =>
 
 let add_var = (s, (name, e)) =>
  if (Belt.Map.String.has(s.env, name)) {
-  raise(ElaboratorError("Name collision: " ++ name))
+  throw(ElaboratorError("Name collision: " ++ name))
  } else {
   Utils.option_forEach(e, check_exp(s, ...))
   let env = Belt.Map.String.set(s.env, name, TVar(Belt.Option.isSome(e) ? VarInited : VarNothing))
@@ -101,7 +101,7 @@ let add_var = (s, (name, e)) =>
 
 let add_net = (s, (name, e)) =>
  if (Belt.Map.String.has(s.env, name)) {
-  raise(ElaboratorError("Name collision: " ++ name))
+  throw(ElaboratorError("Name collision: " ++ name))
  } else {
   Utils.option_forEach(e, check_exp(s, ...))
   let env = Belt.Map.String.set(s.env, name, TNet)
@@ -112,10 +112,10 @@ let check_not_claimed = (env_prev, new_style, var) =>
  switch Belt.Map.String.get(env_prev, var) {
  | Some(TVar(VarClaimed)) =>
     new_style
-    ? raise(ElaboratorError("Cannot write to claimed variable: " ++ var))
+    ? throw(ElaboratorError("Cannot write to claimed variable: " ++ var))
     : ()
  | Some(TVar(VarNewClaimed)) =>
-    raise(ElaboratorError("Cannot write to claimed variable: " ++ var))
+    throw(ElaboratorError("Cannot write to claimed variable: " ++ var))
  | _ => ()
  }
 
@@ -210,9 +210,9 @@ let normalise_always_comb = (s) => {
  let read_vars = reads_star(s)
  let write_vars = writes_star(s)
  let vars = Belt.Set.String.removeMany(read_vars, Belt.Set.String.toArray(write_vars))
-          |> Belt.Set.String.toArray
-          |> Js.Array.map((e) => EEEdge(ExpVar(e)))
-          |> event_expression_fromArray
+          ->Belt.Set.String.toArray
+          ->Array.map((e) => EEEdge(ExpVar(e)))
+          ->event_expression_fromArray
  let ee = switch vars {
   | None => EENever
   | Some(vars) => vars
@@ -226,9 +226,9 @@ let rec preprocess_star = (s) =>
  | SStmtTimingControl(TMStar, Some(s)) =>
     let s = preprocess_star(s)
     let ee = reads_star(s)
-           |> Belt.Set.String.toArray
-           |> Js.Array.map((e) => EEEdge(ExpVar(e)))
-           |> event_expression_fromArray
+           ->Belt.Set.String.toArray
+           ->Array.map((e) => EEEdge(ExpVar(e)))
+           ->event_expression_fromArray
     let ee = switch ee {
              | None => EENever
              | Some(ee) => ee
@@ -244,11 +244,11 @@ let rec preprocess_star = (s) =>
 // and die if any blocking timing controls
 let rec num_ec = (pt, s) =>
  switch s {
- | SStmtTimingControl(TMDelay(_), _) => raise(ElaboratorError("Time control not allowed inside " ++ Pp.proc_type_str(pt)))
+ | SStmtTimingControl(TMDelay(_), _) => throw(ElaboratorError("Time control not allowed inside " ++ Pp.proc_type_str(pt)))
  | SStmtTimingControl(_, None) => 1
  | SStmtTimingControl(_, Some(s)) => 1 + num_ec(pt, s)
- | SStmtWait(_, _) => raise(ElaboratorError("Wait statement not allowed inside " ++ Pp.proc_type_str(pt)))
- | SStmtAssn(_, _, Some(_), _) => raise(ElaboratorError("Delayed assignments not allowed inside " ++ Pp.proc_type_str(pt)))
+ | SStmtWait(_, _) => throw(ElaboratorError("Wait statement not allowed inside " ++ Pp.proc_type_str(pt)))
+ | SStmtAssn(_, _, Some(_), _) => throw(ElaboratorError("Delayed assignments not allowed inside " ++ Pp.proc_type_str(pt)))
  | SStmtAssn(_, _, _, _) => 0
  | SStmtDisplay(_) => 0
  | SStmtMonitor(_) => 0
@@ -260,9 +260,9 @@ let rec num_ec = (pt, s) =>
 
 let validate_proc = (pt, s) =>
  if pt == ProcAlways(AlwaysComb) || pt == ProcAlways(AlwaysLatch) || pt == ProcFinal {
-  num_ec(pt, s) == 0 ? () : raise(ElaboratorError("Event control not allowed inside " ++ Pp.proc_type_str(pt)))
+  num_ec(pt, s) == 0 ? () : throw(ElaboratorError("Event control not allowed inside " ++ Pp.proc_type_str(pt)))
  } else if pt == ProcAlways(AlwaysFf) {
-  num_ec(pt, s) == 1 ? () : raise(ElaboratorError("Must be one and one only event control inside always_ff"))
+  num_ec(pt, s) == 1 ? () : throw(ElaboratorError("Must be one and one only event control inside always_ff"))
  } else {
   ()
  }
@@ -278,7 +278,7 @@ let elaborate_cont_delay = (d) =>
  switch d {
  | Delay0 => None
  | Delay1(d) => d == 0 ? None : Some(d)
- | _ => raise(ElaboratorError("Delay type not supported in continuously assignments to variables yet"))
+ | _ => throw(ElaboratorError("Delay type not supported in continuously assignments to variables yet"))
 }
 
 let elaborate_cont = (s, (lhs, d, rhs)) =>
@@ -286,11 +286,11 @@ let elaborate_cont = (s, (lhs, d, rhs)) =>
  | Some(TVar(status)) =>
    switch status {
    | VarInited =>
-      raise(ElaboratorError("Not allowed to write continuously to variable with initialisation: " ++ lhs))
+      throw(ElaboratorError("Not allowed to write continuously to variable with initialisation: " ++ lhs))
    | VarClaimed =>
-      raise(ElaboratorError("Not allowed to write continuously to already claimed variable: " ++ lhs))
+      throw(ElaboratorError("Not allowed to write continuously to already claimed variable: " ++ lhs))
    | VarNewClaimed =>
-      raise(ElaboratorError("Not allowed to write continuously to already claimed variable: " ++ lhs))
+      throw(ElaboratorError("Not allowed to write continuously to already claimed variable: " ++ lhs))
    | VarNothing =>
       check_exp(s, rhs)
       // Elaborate into an always combinatorial block
@@ -305,21 +305,21 @@ let elaborate_cont = (s, (lhs, d, rhs)) =>
       log({...s, env: env}, proc)
    }
  | Some(TNet) => check_exp(s, rhs); log(s, TLCont(lhs, d, rhs))
- | None => raise(ElaboratorError("Undefined reference: " ++ lhs))
+ | None => throw(ElaboratorError("Undefined reference: " ++ lhs))
 }
 
 let elaborate_gate1 = (gate, d, args) =>
- if Js.Array.length(args) == 2 {
+ if Array.length(args) == 2 {
   let lhs = dest_ExpVar(Belt.Array.getExn(args, 0));
   let rhs = Belt.Array.getExn(args, 1)
   let rhs = switch gate {
             | "not" => ExpNot(rhs)
             | "buf" => rhs
-            | _ => Js.Exn.raiseError("impossible gate")
+            | _ => JsError.throwWithMessage("impossible gate")
             }
   (lhs, d, rhs)
  } else {
-  raise(ElaboratorError("Expected two arguments to gate"))
+  throw(ElaboratorError("Expected two arguments to gate"))
  }
 
 // TODO: unclear if should be lazy or strict
@@ -328,27 +328,27 @@ let gate_to_op2 = (g) =>
  | "and" => BAnd
  | "or" => BOr
  | "xor" => BXOr
- | _ => Js.Exn.raiseError("impossible gate")
+ | _ => JsError.throwWithMessage("impossible gate")
  }
 
 let elaborate_gate2 = (gate, d, args) =>
- if Js.Array.length(args) == 3 {
+ if Array.length(args) == 3 {
   let lhs = dest_ExpVar(Belt.Array.getExn(args, 0));
   let op2 = gate_to_op2(gate)
   let rhs = ExpOp2(Belt.Array.getExn(args, 1), op2, Belt.Array.getExn(args, 2));
   (lhs, d, rhs)
  } else {
-  raise(ElaboratorError("Expected three arguments to gate"))
+  throw(ElaboratorError("Expected three arguments to gate"))
  }
 
 // No built-in operator for nor
 let elaborate_gate_nor = (d, args) => {
- if Js.Array.length(args) == 3 {
+ if Array.length(args) == 3 {
   let lhs = dest_ExpVar(Belt.Array.getExn(args, 0));
   let rhs = ExpNot(ExpOp2(Belt.Array.getExn(args, 1), BOr, Belt.Array.getExn(args, 2)));
   (lhs, d, rhs)
  } else {
-  raise(ElaboratorError("Expected three arguments to gate"))
+  throw(ElaboratorError("Expected three arguments to gate"))
  }
 }
 
@@ -360,7 +360,7 @@ let elaborate_gate_to_cont = (gate, d, args) =>
  } else if (gate == "nor") {
   elaborate_gate_nor(d, args)
  } else {
-  raise(ElaboratorError("Unsupported gate: " ++ gate))
+  throw(ElaboratorError("Unsupported gate: " ++ gate))
  }
 
 // Treat gates as syntactic sugar for cont. assignments

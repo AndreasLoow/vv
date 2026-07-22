@@ -1,17 +1,17 @@
 @scope("window") @val external alert: string => unit = "alert"
 
 let joinNonEmpty = (join, ss) =>
- ss |> Js.Array.filter((s) => s != "") |> Js.Array.joinWith(join)
+ ss ->Array.filter((s) => s != "") ->Array.join(join)
 
 let reduce0 = (f, xs) => {
- let xs = Js.Array.copy(xs)
- let hd = Js.Array.shift(xs)
- Js.Array.reduce(f, Js.Option.getExn(hd), xs)
+ let xs = Array.copy(xs)
+ let hd = Array.shift(xs)
+ Js.Array.reduce(f, Option.getOrThrow(hd), xs)
 }
 
 // insert y between all elements of x, generalization of joinWith
 let intersperse = (y, xs) => {
- let last = Js.Array.length(xs) - 1
+ let last = Array.length(xs) - 1
  Js.Array.concatMany(Js.Array.mapi((x, i) => i == last ? [x] : [x, y], xs), [])
 }
 

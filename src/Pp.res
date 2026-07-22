@@ -77,7 +77,7 @@ let timing_control_str = (tc) =>
  }
 
 let display_args_str = (str, es) =>
- "\"" ++ str ++ "\"" ++ (Js.Array.length(es) == 0 ? "" : ",\n          ") ++ Js.Array.joinWith("", intersperse(", ", Js.Array.map(exp_or_time_str, es)))
+ "\"" ++ str ++ "\"" ++ (Array.length(es) == 0 ? "" : ",\n          ") ++ Js.Array.joinWith("", intersperse(", ", Js.Array.map(exp_or_time_str, es)))
 
 let stmt_str_help = (s) =>
  switch s {
@@ -99,7 +99,7 @@ let stmt_str = (pc, lasti, s, i) => {
 }
 
 let stmts_str = (pc : int, ss : array<stmt>) => {
- Js.Array.mapi(stmt_str(pc, Js.Array.length(ss) - 1, ...), ss)
+ Js.Array.mapi(stmt_str(pc, Array.length(ss) - 1, ...), ss)
 }
 
 let cont_str = (c : cont) =>
@@ -158,7 +158,7 @@ let proc_running_state_str = (s) =>
 let event_nba_str = (e) =>
  switch e {
  | EventNBA(id, var, v) => <li key={ Belt.Int.toString(id) }> { React.string("nba(" ++ var ++ " <= " ++ value_str(v) ++ ")") } </li>
- | _ => Js.Exn.raiseError("impossible")
+ | _ => JsError.throwWithMessage("impossible")
  }
 
 let event_str = (ps, e) => {

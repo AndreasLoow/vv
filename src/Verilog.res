@@ -25,7 +25,7 @@ type rec event
 let dest_EventNBA = (e) =>
  switch e {
  | EventNBA(_, var, v) => (var, v)
- | _ => Js.Exn.raiseError("bug: expected EventNBA")
+ | _ => JsError.throwWithMessage("bug: expected EventNBA")
  }
 
 let event_key = (e) =>
@@ -84,7 +84,7 @@ let is_Running = (s) =>
 let dest_Finished = (s) =>
  switch s {
  | Finished(vopt) => vopt
- | _ => Js.Exn.raiseError("bug: expected Finished")
+ | _ => JsError.throwWithMessage("bug: expected Finished")
  }
 
 // env is both nets and variables (cannot have name overlap anyway)
@@ -102,7 +102,7 @@ type state =
 
 let lookupNetExn = (nets, netname) =>
  switch Js.Array.find(n => n.name == netname, nets) {
- | None => Js.Exn.raiseError("missing key")
+ | None => JsError.throwWithMessage("missing key")
  | Some(n) => n
  }
 
@@ -165,7 +165,7 @@ let rec run_exp = (env, e) =>
  switch e {
  | ExpVal(v) => v
  | ExpVar(var) => Belt.Map.String.getExn(env, var)
- | ExpNot(e) => run_exp(env, e) |> val_not
+ | ExpNot(e) => run_exp(env, e) ->val_not
  | ExpOp2(e1, LAnd, e2) =>
    // REF (Sec. 11.4.7):
    // The && and || operators shall use short circuit evaluation as follows:
@@ -198,8 +198,8 @@ let rec run_exp = (env, e) =>
    let v2 = run_exp(env, e2)
 
    switch op {
-   | LAnd => Js.Exn.raiseError("impossible")
-   | LOr => Js.Exn.raiseError("impossible")
+   | LAnd => JsError.throwWithMessage("impossible")
+   | LOr => JsError.throwWithMessage("impossible")
    | BAnd => val_and(v1, v2)
    | BOr => val_or(v1, v2)
    | BXOr => val_xor(v1, v2)
@@ -269,7 +269,7 @@ let find_queued_update = (queue : array<(int, time_slot)>, maxtime, driver_i) =>
    }
   }
 
- while !break.contents && i.contents < Js.Array.length(queue) {
+ while !break.contents && i.contents < Array.length(queue) {
   let (time, q) = Belt.Array.getExn(queue, i.contents)
 
   if time > maxtime {
@@ -295,9 +295,9 @@ let find_queued_update = (queue : array<(int, time_slot)>, maxtime, driver_i) =>
 }
 
 let array_remove = (arr, i) => {
- let pre = Js.Array.slice(~start=0, ~end_=i, arr)
- let post = Js.Array.slice(~start=i + 1, ~end_=Js.Array.length(arr), arr)
- Js.Array2.concat(pre, post)
+ let pre = Array.slice(arr, ~start=0, ~end=i)
+ let post = Array.slice(arr, ~start=i + 1)
+ Array.concat(pre, post)
 }
 
 let region_get = (q, t) =>
@@ -319,26 +319,26 @@ let add_event = (queue, t, time, e) => {
 
  if i == -1 {
   let q = region_set(empty_time_slot, t, [e])
-  Js.Array2.concat(queue, [(time, q)])
+  Array.concat(queue, [(time, q)])
  } else if fst(Belt.Array.getExn(queue, i)) == time {
   let q = snd(Belt.Array.getExn(queue, i))
-  let region = Js.Array2.concat(region_get(q, t), [e])
+  let region = Array.concat(region_get(q, t), [e])
   let q = region_set(q, t, region)
-  let queue = Js.Array.copy(queue)
+  let queue = Array.copy(queue)
   let _ = Belt.Array.setExn(queue, i, (time, q))
   queue
  } else {
-  let pre = Js.Array.slice(~start=0, ~end_=i, queue)
+  let pre = Array.slice(queue, ~start=0, ~end=i)
   let q = region_set(empty_time_slot, t, [e])
-  let post = Js.Array.slice(~start=i, ~end_=Js.Array.length(queue), queue)
-  Js.Array2.concat(Js.Array2.concat(pre, [(time, q)]), post)
+  let post = Array.slice(queue, ~start=i)
+  Array.concat(Array.concat(pre, [(time, q)]), post)
  }
 }
 
 let proc_inc_pc = (p, ps) => {
  let newpc = ps.pc + 1
 
- if newpc == Js.Array.length(p.stmts) {
+ if newpc == Array.length(p.stmts) {
   {pc: 0, state: is_repeating_proc_type(p.proc_type) ? ProcStateRunning : ProcStateFinished}
  } else {
   {pc: newpc, state: ProcStateRunning}
@@ -350,7 +350,7 @@ let get_proc = (s, i) =>
  switch s.status {
  | Running(_) => Belt.Array.getExn(s.vmodule.procs, i)
  | RunningFinals => Belt.Array.getExn(s.vmodule.finals, i)
- | Finished(_) => Js.Exn.raiseError("impossible")
+ | Finished(_) => JsError.throwWithMessage("impossible")
 }
 
 let rec ee_is_sensitive_to = (ee, env, oldenv) =>
@@ -389,12 +389,12 @@ let run_listeners = (s, contI, var, oldenv) => {
   // nothing has changed, and also don't run listeners in running-finals mode
   s
  } else {
-  let queue = Js.Array.copy(s.queue)
+  let queue = Array.copy(s.queue)
 
   // listening continuous assignments
   let updates = s.vmodule.conts
-              |> Js.Array.mapi((var, i) => (var, i))
-              |> Js.Array.filter(((c, j)) => contI != j && cont_depends_on_var(c, var))
+              ->Array.mapWithIndex((var, i) => (var, i))
+              ->Array.filter(((c, j)) => contI != j && cont_depends_on_var(c, var))
 
   let updates = Js.Array.map(((c : cont, i)) => (c.delay, (i, run_exp(s.env, c.rhs))), updates)
 
@@ -410,14 +410,14 @@ let run_listeners = (s, contI, var, oldenv) => {
                 | None => queue
                 | Some((qqi, qi)) =>
                   let (time, q) = Belt.Array.getExn(queue, qqi)
-                  let active = Js.Array.copy(q.active)
-                  let _ = Js.Array2.spliceInPlace(active, ~pos=qi, ~remove=1, ~add=[])
+                  let active = Array.copy(q.active)
+                  let _ = Array.splice(active, ~start=qi, ~remove=1, ~insert=[])
 
                   // remove whole sub-queue if active empty...
                   if active == [] {
                    array_remove(queue, qqi)
                   } else {
-                   let queue = Js.Array.copy(queue)
+                   let queue = Array.copy(queue)
                    let _ = Belt.Array.setExn(queue, qqi, (time, {...q, active: active}))
                    queue
                   }
@@ -431,23 +431,23 @@ let run_listeners = (s, contI, var, oldenv) => {
   // listening processes
   let toactivate =
    s.proc_env
-   |> Js.Array.mapi((ps, i) => (ps, i))
-   |> Js.Array.filter(((ps, i)) =>
+   ->Array.mapWithIndex((ps, i) => (ps, i))
+   ->Array.filter(((ps, i)) =>
        ps.state == ProcStateWaiting &&
        stm_is_sensitive_to(Belt.Array.getExn(get_proc(s, i).stmts, ps.pc), s.env, oldenv))
-   |> Js.Array.map(((ps, i)) => (proc_inc_pc(get_proc(s, i), ps), i))
+   ->Array.map(((ps, i)) => (proc_inc_pc(get_proc(s, i), ps), i))
 
   // micro-optimisation in case nothing has changed
-  let proc_env = toactivate == [] ? s.proc_env : Js.Array.copy(s.proc_env)
+  let proc_env = toactivate == [] ? s.proc_env : Array.copy(s.proc_env)
   let _ = Js.Array.forEach(((ps, i)) => Belt.Array.setExn(proc_env, i, ps), toactivate)
 
   // schedule events for now-running processes
   let newevents =
    toactivate
-   |> Js.Array.filter(((ps, _)) => ps.state == ProcStateRunning)
-   |> Js.Array.map(((_, i)) => EventEvaluation(next_event_id(), i))
+   ->Array.filter(((ps, _)) => ps.state == ProcStateRunning)
+   ->Array.map(((_, i)) => EventEvaluation(next_event_id(), i))
   let (ts, queue0) = Belt.Array.getExn(queue, 0)
-  let active = Js.Array2.concat(queue0.active, newevents)
+  let active = Array.concat(queue0.active, newevents)
   let queue0 = {...queue0, active: active}
   let _ = Belt.Array.setExn(queue, 0, (ts, queue0))
 
@@ -456,7 +456,7 @@ let run_listeners = (s, contI, var, oldenv) => {
 }
 
 let init_finals = (s) => {
- if Js.Array.length(s.vmodule.finals) == 0 {
+ if Array.length(s.vmodule.finals) == 0 {
   s
  } else {
   let proc_env = Js.Array.map(_ => {pc: 0, state: ProcStateRunning}, s.vmodule.finals)
@@ -467,13 +467,13 @@ let init_finals = (s) => {
 }
 
 let step_proc_goto = (s, i, jump) => {
- let proc_env = Js.Array.copy(s.proc_env)
+ let proc_env = Array.copy(s.proc_env)
  let ps = Belt.Array.getExn(proc_env, i)
  let p = get_proc(s, i)
 
  let newpc = ps.pc + jump
 
- let ps = if newpc == Js.Array.length(p.stmts) {
+ let ps = if newpc == Array.length(p.stmts) {
   {pc: 0, state: is_repeating_proc_type(p.proc_type) ? ProcStateRunning : ProcStateFinished}
  } else {
   {...ps, pc: newpc}
@@ -486,13 +486,13 @@ let step_proc_goto = (s, i, jump) => {
 let value_or_time_str_value = (v) =>
  switch v {
  | VTValue(v) => value_str_clean(v)
- | _ => Js.Exn.raiseError("expected value found time")
+ | _ => JsError.throwWithMessage("expected value found time")
  }
 
 let value_or_time_str_time = (v) =>
  switch v {
  | VTTime(t) => Belt.Int.toString(t)
- | _ => Js.Exn.raiseError("expected time found value")
+ | _ => JsError.throwWithMessage("expected time found value")
  }
 
 // extremely inefficient, a string builder would be nice here?
@@ -501,31 +501,31 @@ let format = (str, vs) => {
  let i = ref(0)
  let vsi = ref(0)
 
- while i.contents < Js.String.length(str) {
-  if Js.String.get(str, i.contents) == "%" {
+ while i.contents < String.length(str) {
+  if String.getUnsafe(str, i.contents) == "%" {
    i := i.contents + 1
 
-   let c = Js.String.get(str, i.contents)
+   let c = String.getUnsafe(str, i.contents)
 
    if c == "b" {
-    buf := Js.String2.concat(buf.contents, value_or_time_str_value(Belt.Array.getExn(vs, vsi.contents)))
+    buf := String.concat(buf.contents, value_or_time_str_value(Belt.Array.getExn(vs, vsi.contents)))
     vsi := vsi.contents + 1
    } else if c == "d" {
-    buf := Js.String2.concat(buf.contents, value_or_time_str_time(Belt.Array.getExn(vs, vsi.contents)))
+    buf := String.concat(buf.contents, value_or_time_str_time(Belt.Array.getExn(vs, vsi.contents)))
     vsi := vsi.contents + 1
    } else {
-    Js.Exn.raiseError("unsupported format")
+    JsError.throwWithMessage("unsupported format")
    }
 
   i := i.contents + 1
   } else {
-   buf := Js.String2.concat(buf.contents, Js.String.get(str, i.contents))
+   buf := String.concat(buf.contents, String.getUnsafe(str, i.contents))
    i := i.contents + 1
   }
  }
 
  // always newline at the end
- buf := Js.String2.concat(buf.contents, "\n")
+ buf := String.concat(buf.contents, "\n")
  buf.contents
 }
 
@@ -534,7 +534,7 @@ let display_eq = (v1, v2) =>
  switch (v1, v2) {
  | (VTTime(_), VTTime(_)) => true
  | (VTValue(v1), VTValue(v2)) => v1 == v2
- | _ => Js.Exn.raiseError("impossible")
+ | _ => JsError.throwWithMessage("impossible")
  }
 
 let run_display = (s, str, es, prev) => {
@@ -548,7 +548,7 @@ let run_display = (s, str, es, prev) => {
   (vs, s.output)
  } else {
   let output = format(str, vs)
-  let output = Js.String2.concat(s.output, output)
+  let output = String.concat(s.output, output)
   (vs, output)
  }
 }
@@ -559,9 +559,9 @@ let focus_status = (status, i) =>
  switch status {
  | Running(None) => Running(Some(i))
  | Running(Some(j)) =>
-   i == j ? Running(Some(j)) : Js.Exn.raiseError("impossible: refocusing?")
+   i == j ? Running(Some(j)) : JsError.throwWithMessage("impossible: refocusing?")
  | RunningFinals => RunningFinals // focusing in finals mode has no effect
- | Finished(_) => Js.Exn.raiseError("impossible: focusing when finished?")
+ | Finished(_) => JsError.throwWithMessage("impossible: focusing when finished?")
 }
 
 let unfocus_status = (status) =>
@@ -573,11 +573,11 @@ let unfocus_status = (status) =>
 
 let readd_eval_event = (ei, s, i) => {
  let (ts, queue0) = Belt.Array.getExn(s.queue, 0)
- let active = Js.Array.copy(queue0.active)
+ let active = Array.copy(queue0.active)
  let e = EventEvaluation(next_event_id(), i)
  let _ = Js.Array.spliceInPlace(~pos=ei, ~remove=0, ~add=[e], active)
  let queue0 = {...queue0, active: active}
- let queue = Js.Array.copy(s.queue)
+ let queue = Array.copy(s.queue)
  let _ = Belt.Array.setExn(queue, 0, (ts, queue0))
  {...s, queue: queue, status: focus_status(s.status, i)}
 }
@@ -589,7 +589,7 @@ let step_proc = (s, i) => {
  switch Belt.Array.getExn(p.stmts, ps.pc) {
  | StmtTimingControl(TMDelay(delay)) =>
    let ps = {...ps, state: ProcStateWaiting}
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
 
    let region = delay == 0 ? RegionInactive : RegionActive
@@ -598,7 +598,7 @@ let step_proc = (s, i) => {
 
  | StmtTimingControl(TMEvent(_)) =>
    let ps = {...ps, state: ProcStateWaiting}
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
 
    {...s, proc_env: proc_env}
@@ -612,13 +612,13 @@ let step_proc = (s, i) => {
    let ps = is_if_true(v)
             ? proc_inc_pc(p, ps)
             : {...ps, state: ProcStateWaiting}
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
 
    {...s, proc_env: proc_env}
 
  | StmtTimingControl(TMStar) =>
-   Js.Exn.raiseError("impossible, all stars should have been preprocessed away")
+   JsError.throwWithMessage("impossible, all stars should have been preprocessed away")
 
  | StmtAssn(AssnBlocking, var, dopt, e) =>
    let newv = run_exp(s.env, e)
@@ -629,7 +629,7 @@ let step_proc = (s, i) => {
      let env = Belt.Map.String.set(s.env, var, newv)
 
      let ps = proc_inc_pc(p, ps)
-     let proc_env = Js.Array.copy(s.proc_env)
+     let proc_env = Array.copy(s.proc_env)
      let _ = Belt.Array.setExn(proc_env, i, ps)
 
      let s = {...s, proc_env: proc_env, env: env}
@@ -637,7 +637,7 @@ let step_proc = (s, i) => {
      s
    | Some(delay) =>
      let ps = {...ps, state: ProcStateWaiting}
-     let proc_env = Js.Array.copy(s.proc_env)
+     let proc_env = Array.copy(s.proc_env)
      let _ = Belt.Array.setExn(proc_env, i, ps)
 
      let region = delay == 0 ? RegionInactive : RegionActive
@@ -650,7 +650,7 @@ let step_proc = (s, i) => {
    let v = run_exp(s.env, e)
 
    let ps = proc_inc_pc(p, ps)
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
    let delay = Belt.Option.getWithDefault(dopt, 0)
 
@@ -662,7 +662,7 @@ let step_proc = (s, i) => {
    let (_, output) = run_display(s, str, es, None)
 
    let ps = proc_inc_pc(p, ps)
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
 
    let s = {...s, proc_env: proc_env, output: output}
@@ -672,7 +672,7 @@ let step_proc = (s, i) => {
    let monitor = Some(str, es, None)
 
    let ps = proc_inc_pc(p, ps)
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
 
    let s = {...s, proc_env: proc_env, monitor: monitor}
@@ -682,7 +682,7 @@ let step_proc = (s, i) => {
    let v = run_exp(s.env, e)
    let oldstatus = s.status
    let ps = {...ps, state: ProcStateWaiting}
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
    let s = {...s, proc_env: proc_env, status: Finished(Some(v))}
 
@@ -697,7 +697,7 @@ let step_proc = (s, i) => {
  | StmtGotoUnless(e, jump) =>
    if is_if_true(run_exp(s.env, e)) {
     let ps = proc_inc_pc(p, ps)
-    let proc_env = Js.Array.copy(s.proc_env)
+    let proc_env = Array.copy(s.proc_env)
     let _ = Belt.Array.setExn(proc_env, i, ps)
     let s = {...s, proc_env: proc_env}
     s
@@ -751,13 +751,13 @@ let region_shift = (region, ei) => {
  let e = Belt.Array.getExn(region, ei)
  switch e {
  | Events(_, [_]) =>
-   let _ = Js.Array2.spliceInPlace(region, ~pos=ei, ~remove=1, ~add=[])
+   let _ = Array.splice(region, ~start=ei, ~remove=1, ~insert=[])
  | Events(id, es) =>
-   let es = Js.Array.copy(es)
-   let _ = Js.Array.shift(es)
+   let es = Array.copy(es)
+   let _ = Array.shift(es)
    region[ei] = Events(id, es)
  | _ =>
-   let _ = Js.Array2.spliceInPlace(region, ~pos=ei, ~remove=1, ~add=[])
+   let _ = Array.splice(region, ~start=ei, ~remove=1, ~insert=[])
  }
 }
 
@@ -784,9 +784,9 @@ let run_exp_init = (env, eopt) =>
 
 let build_state = (m : vmodule) => {
  let proc_es = m.procs
-             |> Js.Array.mapi((p, i) => (p, i))
-             |> Js.Array.filter(((p, _)) => proc_run_at_0(p.proc_type))
-             |> Js.Array.map(((_, i)) => EventEvaluation(next_event_id(), i))
+             ->Array.mapWithIndex((p, i) => (p, i))
+             ->Array.filter(((p, _)) => proc_run_at_0(p.proc_type))
+             ->Array.map(((_, i)) => EventEvaluation(next_event_id(), i))
 
  let env = Belt.Map.String.fromArray(Belt.Array.map(m.nets, net => (net.name, ValBit(net_has_driver(net.name, m.conts) ? BitX : BitZ))))
  let env = Belt.Array.reduce(m.vars, env, (env, d) => Belt.Map.String.set(env, d.target, run_exp_init(env, d.init)))
@@ -870,17 +870,17 @@ let event_MultiStep = (s, time, e) =>
 let run_event = (mode:run_mode, s:state, ei:int) => {
  // remove run event
  let (ts, queue0) = Belt.Array.getExn(s.queue, 0)
- let active = Js.Array.copy(queue0.active)
+ let active = Array.copy(queue0.active)
  let e = Belt.Array.getExn(active, ei)
  let _ = region_shift(active, ei)
  let queue0 = {...queue0, active: active}
- let queue = Js.Array.copy(s.queue)
+ let queue = Array.copy(s.queue)
  let _ = Belt.Array.setExn(queue, 0, (ts, queue0))
  let s = {...s, queue: queue}
 
  switch e {
  | EventContUpdate(_, i, v) =>
-   let cont_env = Js.Array.copy(s.cont_env)
+   let cont_env = Array.copy(s.cont_env)
    let _ = Belt.Array.setExn(cont_env, i, v)
 
    let var = Belt.Array.getExn(s.vmodule.conts, i).lhs
@@ -888,10 +888,10 @@ let run_event = (mode:run_mode, s:state, ei:int) => {
 
    // propagate new driver value to net, i.e., re-run resolution function
    let newv = s.vmodule.conts
-            |> Js.Array.mapi((var, i) => (var, i))
-            |> Js.Array.filter(((c, _)) => c.lhs == var)
-            |> Js.Array.map(((_, i)) => Belt.Array.getExn(cont_env, i))
-            |> Utils.reduce0(val_bit_lift2(net_type_res(net.type_), ...))
+            ->Array.mapWithIndex((var, i) => (var, i))
+            ->Array.filter(((c, _)) => c.lhs == var)
+            ->Array.map(((_, i)) => Belt.Array.getExn(cont_env, i))
+            ->Utils.reduce0(val_bit_lift2(net_type_res(net.type_), ...), _)
    let env = Belt.Map.String.set(s.env, var, newv)
    let oldenv = s.env
    let s = {...s, cont_env: cont_env, env: env}
@@ -906,7 +906,7 @@ let run_event = (mode:run_mode, s:state, ei:int) => {
    let ps = Belt.Array.getExn(s.proc_env, i)
    let p = get_proc(s, i)
    let ps = proc_inc_pc(p, ps)
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
 
    let s = {...s, proc_env: proc_env, env: env}
@@ -921,16 +921,16 @@ let run_event = (mode:run_mode, s:state, ei:int) => {
    let p = get_proc(s, i)
    let ps = Belt.Array.getExn(s.proc_env, i)
    let ps = proc_inc_pc(p, ps)
-   let proc_env = Js.Array.copy(s.proc_env)
+   let proc_env = Array.copy(s.proc_env)
    let _ = Belt.Array.setExn(proc_env, i, ps)
    let s = {...s, proc_env: proc_env}
 
    steps_proc(mode, ei, s, i)
 
  | Events(_, es) =>
-   let es = Js.Array.copy(es)
-   let e = Js.Array.shift(es)
-   let e = Js.Option.getExn(e)
+   let es = Array.copy(es)
+   let e = Array.shift(es)
+   let e = Option.getOrThrow(e)
    let (var, newv) = dest_EventNBA(e)
    let oldenv = s.env
    let env = Belt.Map.String.set(s.env, var, newv)
@@ -939,7 +939,7 @@ let run_event = (mode:run_mode, s:state, ei:int) => {
    s
 
  | EventNBA(_, _, _) =>
-   Js.Exn.raiseError("impossible: EventNBA cannot be in active region")
+   JsError.throwWithMessage("impossible: EventNBA cannot be in active region")
  }
 }
 
@@ -957,7 +957,7 @@ let run_inactive_done = (s) => {
  let (_, queue0) = Belt.Array.getExn(s.queue, 0)
 
  let queue0 = {...queue0, active: queue0.inactive, inactive: []}
- let queue = Js.Array.copy(s.queue)
+ let queue = Array.copy(s.queue)
  let _ = Belt.Array.setExn(queue, 0, (s.time, queue0))
  {...s, queue: queue}
 }
@@ -977,18 +977,18 @@ let run_nba_done = (s) => {
  let (_, queue0) = Belt.Array.getExn(s.queue, 0)
 
  let e = Events(next_event_id(), queue0.nba)
- let queue0 = {...queue0, active: Js.Array2.concat(queue0.active, [e]), nba: []}
- let queue = Js.Array.copy(s.queue)
+ let queue0 = {...queue0, active: Array.concat(queue0.active, [e]), nba: []}
+ let queue = Array.copy(s.queue)
  let _ = Belt.Array.setExn(queue, 0, (s.time, queue0))
  {...s, queue: queue}
 }
 
 let time_active = (s) => {
  if s.status == Running(None) || s.status == RunningFinals {
-  let len = Js.Array.length(s.queue)
+  let len = Array.length(s.queue)
 
   if len == 0 {
-   Js.Exn.raiseError("impossible")
+   JsError.throwWithMessage("impossible")
   } else {
    let region = snd(Belt.Array.getExn(s.queue, 0))
    // for running finals, only active region matters
@@ -1013,10 +1013,10 @@ let run_time = (s) => {
  switch s.status {
   | Running(None) =>
     let s = run_monitor(s)
-    let queue = Js.Array.copy(s.queue)
-    let _ = Js.Array.shift(queue)
+    let queue = Array.copy(s.queue)
+    let _ = Array.shift(queue)
 
-    if Js.Array.length(queue) == 0 {
+    if Array.length(queue) == 0 {
      let s = {...s, status: Finished(None)}
      init_finals(s)
     } else {
@@ -1026,6 +1026,6 @@ let run_time = (s) => {
   | RunningFinals =>
     {...s, status: Finished(s.oldstatus), oldstatus: None}
      
-  | _ => Js.Exn.raiseError("impossible")
+  | _ => JsError.throwWithMessage("impossible")
  }
 }

@@ -21,6 +21,6 @@ WORKDIR /root/vv-main/examples
 RUN runhaskell compile.hs
 
 WORKDIR /root/vv-main
-RUN npm i && npm run res:build
+RUN npm ci && npm run res:build
 
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
