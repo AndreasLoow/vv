@@ -21,3 +21,19 @@ npm i
 npm run res:build
 npm run dev
 ```
+
+## Test suite
+
+The test suite runs every example module in `examples` through the simulator, always executing the first active event in the event queue, and compares the resulting output and final state against the expected results recorded in `test/expected.txt`:
+
+```sh
+npm test
+```
+
+The suite needs `npm run res:build` to have been run first, since it imports the compiled simulator, but it does not need an up-to-date `src/Templates.res`, as it reads the example files directly.
+
+When a change to VV intentionally changes simulation behaviour, regenerate the expected results and inspect the resulting diff before committing:
+
+```sh
+npm run test:update
+```

@@ -1,0 +1,1269 @@
+===== examples/00/a_start.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/b_twoprocesses.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/c_display.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = 0 at time 0\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/d_interleaving.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = 1\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/e_delay.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    10
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/f_zero_delay.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/g_nonblocking1.sv =====
+outcome: quiescent
+steps:   7
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = x\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/h_nonblocking2.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    799
+output:  ""
+env:     [["bar",{"TAG":"ValBit","_0":"BitTrue"}],["clk",{"TAG":"ValBit","_0":"BitTrue"}],["foo",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/00/i_nonblocking3.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running","_0":2}
+time:    615
+output:  ""
+env:     [["bar",{"TAG":"ValBit","_0":"BitTrue"}],["clk",{"TAG":"ValBit","_0":"BitTrue"}],["foo",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateRunning"}]
+
+===== examples/00/j_continuous.sv =====
+outcome: quiescent
+steps:   7
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitX"}],["c",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitZ"},{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitFalse"},{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   []
+
+===== examples/00/k_monitor.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    5
+output:  "a = 0\na = 1\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/00/l_values.sv =====
+outcome: quiescent
+steps:   1
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     []
+conts:   []
+procs:   []
+
+===== examples/clk/clk_blocking.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    1000
+output:  "RUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\n"
+env:     [["clk",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/clk/clk_nonblocking.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running","_0":0}
+time:    667
+output:  "RUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\nRUN\n"
+env:     [["clk",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateRunning"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/clk/selftrigger_clk1.sv =====
+outcome: quiescent
+steps:   10
+status:  {"TAG":"Finished"}
+time:    20
+output:  "time = 0, clk = x\ntime = 10, clk = 0\ntime = 20, clk = 1\n"
+env:     [["clk",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/clk/selftrigger_clk2.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    6670
+output:  "time = 0, clk = x\ntime = 10, clk = 0\ntime = 20, clk = 1\ntime = 30, clk = 0\ntime = 40, clk = 1\ntime = 50, clk = 0\ntime = 60, clk = 1\ntime = 70, clk = 0\ntime = 80, clk = 1\ntime = 90, clk = 0\ntime = 100, clk = 1\ntime = 110, clk = 0\ntime = 120, clk = 1\ntime = 130, clk = 0\ntime = 140, clk = 1\ntime = 150, clk = 0\ntime = 160, clk = 1\ntime = 170, clk = 0\ntime = 180, clk = 1\ntime = 190, clk = 0\ntime = 200, clk = 1\ntime = 210, clk = 0\ntime = 220, clk = 1\ntime = 230, clk = 0\ntime = 240, clk = 1\ntime = 250, clk = 0\ntime = 260, clk = 1\ntime = 270, clk = 0\ntime = 280, clk = 1\ntime = 290, clk = 0\ntime = 300, clk = 1\ntime = 310, clk = 0\ntime = 320, clk = 1\ntime = 330, clk = 0\ntime = 340, clk = 1\ntime = 350, clk = 0\ntime = 360, clk = 1\ntime = 370, clk = 0\ntime = 380, clk = 1\ntime = 390, clk = 0\ntime = 400, clk = 1\ntime = 410, clk = 0\ntime = 420, clk = 1\ntime = 430, clk = 0\ntime = 440, clk = 1\ntime = 450, clk = 0\ntime = 460, clk = 1\ntime = 470, clk = 0\ntime = 480, clk = 1\ntime = 490, clk = 0\ntime = 500, clk = 1\ntime = 510, clk = 0\ntime = 520, clk = 1\ntime = 530, clk = 0\ntime = 540, clk = 1\ntime = 550, clk = 0\ntime = 560, clk = 1\ntime = 570, clk = 0\ntime = 580, clk = 1\ntime = 590, clk = 0\ntime = 600, clk = 1\ntime = 610, clk = 0\ntime = 620, clk = 1\ntime = 630, clk = 0\ntime = 640, clk = 1\ntime = 650, clk = 0\ntime = 660, clk = 1\ntime = 670, clk = 0\ntime = 680, clk = 1\ntime = 690, clk = 0\ntime = 700, clk = 1\ntime = 710, clk = 0\ntime = 720, clk = 1\ntime = 730, clk = 0\ntime = 740, clk = 1\ntime = 750, clk = 0\ntime = 760, clk = 1\ntime = 770, clk = 0\ntime = 780, clk = 1\ntime = 790, clk = 0\ntime = 800, clk = 1\ntime = 810, clk = 0\ntime = 820, clk = 1\ntime = 830, clk = 0\ntime = 840, clk = 1\ntime = 850, clk = 0\ntime = 860, clk = 1\ntime = 870, clk = 0\ntime = 880, clk = 1\ntime = 890, clk = 0\ntime = 900, clk = 1\ntime = 910, clk = 0\ntime = 920, clk = 1\ntime = 930, clk = 0\ntime = 940, clk = 1\ntime = 950, clk = 0\ntime = 960, clk = 1\ntime = 970, clk = 0\ntime = 980, clk = 1\ntime = 990, clk = 0\ntime = 1000, clk = 1\ntime = 1010, clk = 0\ntime = 1020, clk = 1\ntime = 1030, clk = 0\ntime = 1040, clk = 1\ntime = 1050, clk = 0\ntime = 1060, clk = 1\ntime = 1070, clk = 0\ntime = 1080, clk = 1\ntime = 1090, clk = 0\ntime = 1100, clk = 1\ntime = 1110, clk = 0\ntime = 1120, clk = 1\ntime = 1130, clk = 0\ntime = 1140, clk = 1\ntime = 1150, clk = 0\ntime = 1160, clk = 1\ntime = 1170, clk = 0\ntime = 1180, clk = 1\ntime = 1190, clk = 0\ntime = 1200, clk = 1\ntime = 1210, clk = 0\ntime = 1220, clk = 1\ntime = 1230, clk = 0\ntime = 1240, clk = 1\ntime = 1250, clk = 0\ntime = 1260, clk = 1\ntime = 1270, clk = 0\ntime = 1280, clk = 1\ntime = 1290, clk = 0\ntime = 1300, clk = 1\ntime = 1310, clk = 0\ntime = 1320, clk = 1\ntime = 1330, clk = 0\ntime = 1340, clk = 1\ntime = 1350, clk = 0\ntime = 1360, clk = 1\ntime = 1370, clk = 0\ntime = 1380, clk = 1\ntime = 1390, clk = 0\ntime = 1400, clk = 1\ntime = 1410, clk = 0\ntime = 1420, clk = 1\ntime = 1430, clk = 0\ntime = 1440, clk = 1\ntime = 1450, clk = 0\ntime = 1460, clk = 1\ntime = 1470, clk = 0\ntime = 1480, clk = 1\ntime = 1490, clk = 0\ntime = 1500, clk = 1\ntime = 1510, clk = 0\ntime = 1520, clk = 1\ntime = 1530, clk = 0\ntime = 1540, clk = 1\ntime = 1550, clk = 0\ntime = 1560, clk = 1\ntime = 1570, clk = 0\ntime = 1580, clk = 1\ntime = 1590, clk = 0\ntime = 1600, clk = 1\ntime = 1610, clk = 0\ntime = 1620, clk = 1\ntime = 1630, clk = 0\ntime = 1640, clk = 1\ntime = 1650, clk = 0\ntime = 1660, clk = 1\ntime = 1670, clk = 0\ntime = 1680, clk = 1\ntime = 1690, clk = 0\ntime = 1700, clk = 1\ntime = 1710, clk = 0\ntime = 1720, clk = 1\ntime = 1730, clk = 0\ntime = 1740, clk = 1\ntime = 1750, clk = 0\ntime = 1760, clk = 1\ntime = 1770, clk = 0\ntime = 1780, clk = 1\ntime = 1790, clk = 0\ntime = 1800, clk = 1\ntime = 1810, clk = 0\ntime = 1820, clk = 1\ntime = 1830, clk = 0\ntime = 1840, clk = 1\ntime = 1850, clk = 0\ntime = 1860, clk = 1\ntime = 1870, clk = 0\ntime = 1880, clk = 1\ntime = 1890, clk = 0\ntime = 1900, clk = 1\ntime = 1910, clk = 0\ntime = 1920, clk = 1\ntime = 1930, clk = 0\ntime = 1940, clk = 1\ntime = 1950, clk = 0\ntime = 1960, clk = 1\ntime = 1970, clk = 0\ntime = 1980, clk = 1\ntime = 1990, clk = 0\ntime = 2000, clk = 1\ntime = 2010, clk = 0\ntime = 2020, clk = 1\ntime = 2030, clk = 0\ntime = 2040, clk = 1\ntime = 2050, clk = 0\ntime = 2060, clk = 1\ntime = 2070, clk = 0\ntime = 2080, clk = 1\ntime = 2090, clk = 0\ntime = 2100, clk = 1\ntime = 2110, clk = 0\ntime = 2120, clk = 1\ntime = 2130, clk = 0\ntime = 2140, clk = 1\ntime = 2150, clk = 0\ntime = 2160, clk = 1\ntime = 2170, clk = 0\ntime = 2180, clk = 1\ntime = 2190, clk = 0\ntime = 2200, clk = 1\ntime = 2210, clk = 0\ntime = 2220, clk = 1\ntime = 2230, clk = 0\ntime = 2240, clk = 1\ntime = 2250, clk = 0\ntime = 2260, clk = 1\ntime = 2270, clk = 0\ntime = 2280, clk = 1\ntime = 2290, clk = 0\ntime = 2300, clk = 1\ntime = 2310, clk = 0\ntime = 2320, clk = 1\ntime = 2330, clk = 0\ntime = 2340, clk = 1\ntime = 2350, clk = 0\ntime = 2360, clk = 1\ntime = 2370, clk = 0\ntime = 2380, clk = 1\ntime = 2390, clk = 0\ntime = 2400, clk = 1\ntime = 2410, clk = 0\ntime = 2420, clk = 1\ntime = 2430, clk = 0\ntime = 2440, clk = 1\ntime = 2450, clk = 0\ntime = 2460, clk = 1\ntime = 2470, clk = 0\ntime = 2480, clk = 1\ntime = 2490, clk = 0\ntime = 2500, clk = 1\ntime = 2510, clk = 0\ntime = 2520, clk = 1\ntime = 2530, clk = 0\ntime = 2540, clk = 1\ntime = 2550, clk = 0\ntime = 2560, clk = 1\ntime = 2570, clk = 0\ntime = 2580, clk = 1\ntime = 2590, clk = 0\ntime = 2600, clk = 1\ntime = 2610, clk = 0\ntime = 2620, clk = 1\ntime = 2630, clk = 0\ntime = 2640, clk = 1\ntime = 2650, clk = 0\ntime = 2660, clk = 1\ntime = 2670, clk = 0\ntime = 2680, clk = 1\ntime = 2690, clk = 0\ntime = 2700, clk = 1\ntime = 2710, clk = 0\ntime = 2720, clk = 1\ntime = 2730, clk = 0\ntime = 2740, clk = 1\ntime = 2750, clk = 0\ntime = 2760, clk = 1\ntime = 2770, clk = 0\ntime = 2780, clk = 1\ntime = 2790, clk = 0\ntime = 2800, clk = 1\ntime = 2810, clk = 0\ntime = 2820, clk = 1\ntime = 2830, clk = 0\ntime = 2840, clk = 1\ntime = 2850, clk = 0\ntime = 2860, clk = 1\ntime = 2870, clk = 0\ntime = 2880, clk = 1\ntime = 2890, clk = 0\ntime = 2900, clk = 1\ntime = 2910, clk = 0\ntime = 2920, clk = 1\ntime = 2930, clk = 0\ntime = 2940, clk = 1\ntime = 2950, clk = 0\ntime = 2960, clk = 1\ntime = 2970, clk = 0\ntime = 2980, clk = 1\ntime = 2990, clk = 0\ntime = 3000, clk = 1\ntime = 3010, clk = 0\ntime = 3020, clk = 1\ntime = 3030, clk = 0\ntime = 3040, clk = 1\ntime = 3050, clk = 0\ntime = 3060, clk = 1\ntime = 3070, clk = 0\ntime = 3080, clk = 1\ntime = 3090, clk = 0\ntime = 3100, clk = 1\ntime = 3110, clk = 0\ntime = 3120, clk = 1\ntime = 3130, clk = 0\ntime = 3140, clk = 1\ntime = 3150, clk = 0\ntime = 3160, clk = 1\ntime = 3170, clk = 0\ntime = 3180, clk = 1\ntime = 3190, clk = 0\ntime = 3200, clk = 1\ntime = 3210, clk = 0\ntime = 3220, clk = 1\ntime = 3230, clk = 0\ntime = 3240, clk = 1\ntime = 3250, clk = 0\ntime = 3260, clk = 1\ntime = 3270, clk = 0\ntime = 3280, clk = 1\ntime = 3290, clk = 0\ntime = 3300, clk = 1\ntime = 3310, clk = 0\ntime = 3320, clk = 1\ntime = 3330, clk = 0\ntime = 3340, clk = 1\ntime = 3350, clk = 0\ntime = 3360, clk = 1\ntime = 3370, clk = 0\ntime = 3380, clk = 1\ntime = 3390, clk = 0\ntime = 3400, clk = 1\ntime = 3410, clk = 0\ntime = 3420, clk = 1\ntime = 3430, clk = 0\ntime = 3440, clk = 1\ntime = 3450, clk = 0\ntime = 3460, clk = 1\ntime = 3470, clk = 0\ntime = 3480, clk = 1\ntime = 3490, clk = 0\ntime = 3500, clk = 1\ntime = 3510, clk = 0\ntime = 3520, clk = 1\ntime = 3530, clk = 0\ntime = 3540, clk = 1\ntime = 3550, clk = 0\ntime = 3560, clk = 1\ntime = 3570, clk = 0\ntime = 3580, clk = 1\ntime = 3590, clk = 0\ntime = 3600, clk = 1\ntime = 3610, clk = 0\ntime = 3620, clk = 1\ntime = 3630, clk = 0\ntime = 3640, clk = 1\ntime = 3650, clk = 0\ntime = 3660, clk = 1\ntime = 3670, clk = 0\ntime = 3680, clk = 1\ntime = 3690, clk = 0\ntime = 3700, clk = 1\ntime = 3710, clk = 0\ntime = 3720, clk = 1\ntime = 3730, clk = 0\ntime = 3740, clk = 1\ntime = 3750, clk = 0\ntime = 3760, clk = 1\ntime = 3770, clk = 0\ntime = 3780, clk = 1\ntime = 3790, clk = 0\ntime = 3800, clk = 1\ntime = 3810, clk = 0\ntime = 3820, clk = 1\ntime = 3830, clk = 0\ntime = 3840, clk = 1\ntime = 3850, clk = 0\ntime = 3860, clk = 1\ntime = 3870, clk = 0\ntime = 3880, clk = 1\ntime = 3890, clk = 0\ntime = 3900, clk = 1\ntime = 3910, clk = 0\ntime = 3920, clk = 1\ntime = 3930, clk = 0\ntime = 3940, clk = 1\ntime = 3950, clk = 0\ntime = 3960, clk = 1\ntime = 3970, clk = 0\ntime = 3980, clk = 1\ntime = 3990, clk = 0\ntime = 4000, clk = 1\ntime = 4010, clk = 0\ntime = 4020, clk = 1\ntime = 4030, clk = 0\ntime = 4040, clk = 1\ntime = 4050, clk = 0\ntime = 4060, clk = 1\ntime = 4070, clk = 0\ntime = 4080, clk = 1\ntime = 4090, clk = 0\ntime = 4100, clk = 1\ntime = 4110, clk = 0\ntime = 4120, clk = 1\ntime = 4130, clk = 0\ntime = 4140, clk = 1\ntime = 4150, clk = 0\ntime = 4160, clk = 1\ntime = 4170, clk = 0\ntime = 4180, clk = 1\ntime = 4190, clk = 0\ntime = 4200, clk = 1\ntime = 4210, clk = 0\ntime = 4220, clk = 1\ntime = 4230, clk = 0\ntime = 4240, clk = 1\ntime = 4250, clk = 0\ntime = 4260, clk = 1\ntime = 4270, clk = 0\ntime = 4280, clk = 1\ntime = 4290, clk = 0\ntime = 4300, clk = 1\ntime = 4310, clk = 0\ntime = 4320, clk = 1\ntime = 4330, clk = 0\ntime = 4340, clk = 1\ntime = 4350, clk = 0\ntime = 4360, clk = 1\ntime = 4370, clk = 0\ntime = 4380, clk = 1\ntime = 4390, clk = 0\ntime = 4400, clk = 1\ntime = 4410, clk = 0\ntime = 4420, clk = 1\ntime = 4430, clk = 0\ntime = 4440, clk = 1\ntime = 4450, clk = 0\ntime = 4460, clk = 1\ntime = 4470, clk = 0\ntime = 4480, clk = 1\ntime = 4490, clk = 0\ntime = 4500, clk = 1\ntime = 4510, clk = 0\ntime = 4520, clk = 1\ntime = 4530, clk = 0\ntime = 4540, clk = 1\ntime = 4550, clk = 0\ntime = 4560, clk = 1\ntime = 4570, clk = 0\ntime = 4580, clk = 1\ntime = 4590, clk = 0\ntime = 4600, clk = 1\ntime = 4610, clk = 0\ntime = 4620, clk = 1\ntime = 4630, clk = 0\ntime = 4640, clk = 1\ntime = 4650, clk = 0\ntime = 4660, clk = 1\ntime = 4670, clk = 0\ntime = 4680, clk = 1\ntime = 4690, clk = 0\ntime = 4700, clk = 1\ntime = 4710, clk = 0\ntime = 4720, clk = 1\ntime = 4730, clk = 0\ntime = 4740, clk = 1\ntime = 4750, clk = 0\ntime = 4760, clk = 1\ntime = 4770, clk = 0\ntime = 4780, clk = 1\ntime = 4790, clk = 0\ntime = 4800, clk = 1\ntime = 4810, clk = 0\ntime = 4820, clk = 1\ntime = 4830, clk = 0\ntime = 4840, clk = 1\ntime = 4850, clk = 0\ntime = 4860, clk = 1\ntime = 4870, clk = 0\ntime = 4880, clk = 1\ntime = 4890, clk = 0\ntime = 4900, clk = 1\ntime = 4910, clk = 0\ntime = 4920, clk = 1\ntime = 4930, clk = 0\ntime = 4940, clk = 1\ntime = 4950, clk = 0\ntime = 4960, clk = 1\ntime = 4970, clk = 0\ntime = 4980, clk = 1\ntime = 4990, clk = 0\ntime = 5000, clk = 1\ntime = 5010, clk = 0\ntime = 5020, clk = 1\ntime = 5030, clk = 0\ntime = 5040, clk = 1\ntime = 5050, clk = 0\ntime = 5060, clk = 1\ntime = 5070, clk = 0\ntime = 5080, clk = 1\ntime = 5090, clk = 0\ntime = 5100, clk = 1\ntime = 5110, clk = 0\ntime = 5120, clk = 1\ntime = 5130, clk = 0\ntime = 5140, clk = 1\ntime = 5150, clk = 0\ntime = 5160, clk = 1\ntime = 5170, clk = 0\ntime = 5180, clk = 1\ntime = 5190, clk = 0\ntime = 5200, clk = 1\ntime = 5210, clk = 0\ntime = 5220, clk = 1\ntime = 5230, clk = 0\ntime = 5240, clk = 1\ntime = 5250, clk = 0\ntime = 5260, clk = 1\ntime = 5270, clk = 0\ntime = 5280, clk = 1\ntime = 5290, clk = 0\ntime = 5300, clk = 1\ntime = 5310, clk = 0\ntime = 5320, clk = 1\ntime = 5330, clk = 0\ntime = 5340, clk = 1\ntime = 5350, clk = 0\ntime = 5360, clk = 1\ntime = 5370, clk = 0\ntime = 5380, clk = 1\ntime = 5390, clk = 0\ntime = 5400, clk = 1\ntime = 5410, clk = 0\ntime = 5420, clk = 1\ntime = 5430, clk = 0\ntime = 5440, clk = 1\ntime = 5450, clk = 0\ntime = 5460, clk = 1\ntime = 5470, clk = 0\ntime = 5480, clk = 1\ntime = 5490, clk = 0\ntime = 5500, clk = 1\ntime = 5510, clk = 0\ntime = 5520, clk = 1\ntime = 5530, clk = 0\ntime = 5540, clk = 1\ntime = 5550, clk = 0\ntime = 5560, clk = 1\ntime = 5570, clk = 0\ntime = 5580, clk = 1\ntime = 5590, clk = 0\ntime = 5600, clk = 1\ntime = 5610, clk = 0\ntime = 5620, clk = 1\ntime = 5630, clk = 0\ntime = 5640, clk = 1\ntime = 5650, clk = 0\ntime = 5660, clk = 1\ntime = 5670, clk = 0\ntime = 5680, clk = 1\ntime = 5690, clk = 0\ntime = 5700, clk = 1\ntime = 5710, clk = 0\ntime = 5720, clk = 1\ntime = 5730, clk = 0\ntime = 5740, clk = 1\ntime = 5750, clk = 0\ntime = 5760, clk = 1\ntime = 5770, clk = 0\ntime = 5780, clk = 1\ntime = 5790, clk = 0\ntime = 5800, clk = 1\ntime = 5810, clk = 0\ntime = 5820, clk = 1\ntime = 5830, clk = 0\ntime = 5840, clk = 1\ntime = 5850, clk = 0\ntime = 5860, clk = 1\ntime = 5870, clk = 0\ntime = 5880, clk = 1\ntime = 5890, clk = 0\ntime = 5900, clk = 1\ntime = 5910, clk = 0\ntime = 5920, clk = 1\ntime = 5930, clk = 0\ntime = 5940, clk = 1\ntime = 5950, clk = 0\ntime = 5960, clk = 1\ntime = 5970, clk = 0\ntime = 5980, clk = 1\ntime = 5990, clk = 0\ntime = 6000, clk = 1\ntime = 6010, clk = 0\ntime = 6020, clk = 1\ntime = 6030, clk = 0\ntime = 6040, clk = 1\ntime = 6050, clk = 0\ntime = 6060, clk = 1\ntime = 6070, clk = 0\ntime = 6080, clk = 1\ntime = 6090, clk = 0\ntime = 6100, clk = 1\ntime = 6110, clk = 0\ntime = 6120, clk = 1\ntime = 6130, clk = 0\ntime = 6140, clk = 1\ntime = 6150, clk = 0\ntime = 6160, clk = 1\ntime = 6170, clk = 0\ntime = 6180, clk = 1\ntime = 6190, clk = 0\ntime = 6200, clk = 1\ntime = 6210, clk = 0\ntime = 6220, clk = 1\ntime = 6230, clk = 0\ntime = 6240, clk = 1\ntime = 6250, clk = 0\ntime = 6260, clk = 1\ntime = 6270, clk = 0\ntime = 6280, clk = 1\ntime = 6290, clk = 0\ntime = 6300, clk = 1\ntime = 6310, clk = 0\ntime = 6320, clk = 1\ntime = 6330, clk = 0\ntime = 6340, clk = 1\ntime = 6350, clk = 0\ntime = 6360, clk = 1\ntime = 6370, clk = 0\ntime = 6380, clk = 1\ntime = 6390, clk = 0\ntime = 6400, clk = 1\ntime = 6410, clk = 0\ntime = 6420, clk = 1\ntime = 6430, clk = 0\ntime = 6440, clk = 1\ntime = 6450, clk = 0\ntime = 6460, clk = 1\ntime = 6470, clk = 0\ntime = 6480, clk = 1\ntime = 6490, clk = 0\ntime = 6500, clk = 1\ntime = 6510, clk = 0\ntime = 6520, clk = 1\ntime = 6530, clk = 0\ntime = 6540, clk = 1\ntime = 6550, clk = 0\ntime = 6560, clk = 1\ntime = 6570, clk = 0\ntime = 6580, clk = 1\ntime = 6590, clk = 0\ntime = 6600, clk = 1\ntime = 6610, clk = 0\ntime = 6620, clk = 1\ntime = 6630, clk = 0\ntime = 6640, clk = 1\ntime = 6650, clk = 0\ntime = 6660, clk = 1\n"
+env:     [["clk",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/clk/x_edge_0.sv =====
+outcome: quiescent
+steps:   8
+status:  {"TAG":"Finished"}
+time:    1
+output:  "NEG!\n"
+env:     [["clk",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/clk/x_edge_1.sv =====
+outcome: quiescent
+steps:   8
+status:  {"TAG":"Finished"}
+time:    1
+output:  "POS!\n"
+env:     [["clk",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/comb/always_comb_vs_always.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitX"}],["c",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/comb/always_comb_without_reads.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = 0, b = x at time 0\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitX"}],["c",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/comb/always_comb_writes_removed.sv =====
+outcome: quiescent
+steps:   7
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitFalse"}],["c",{"TAG":"ValBit","_0":"BitFalse"}],["d",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/comb/always_star1.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}],["b",{"TAG":"ValBit","_0":"BitX"}],["c",{"TAG":"ValBit","_0":"BitX"}],["d",{"TAG":"ValBit","_0":"BitX"}],["i",{"TAG":"ValBit","_0":"BitX"}],["kid",{"TAG":"ValBit","_0":"BitX"}],["tmp1",{"TAG":"ValBit","_0":"BitX"}],["tmp2",{"TAG":"ValBit","_0":"BitX"}],["x",{"TAG":"ValBit","_0":"BitX"}],["y",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/comb/always_star2.sv =====
+outcome: quiescent
+steps:   8
+status:  {"TAG":"Finished"}
+time:    0
+output:  "0\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":2,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/comb/comb_cycle.sv =====
+outcome: quiescent
+steps:   35
+status:  {"TAG":"Finished"}
+time:    3
+output:  "f(x) = x\nf(0) = 0\nf(1) = 1\nf(0) = 0\n"
+env:     [["f",{"TAG":"ValBit","_0":"BitFalse"}],["in",{"TAG":"ValBit","_0":"BitFalse"}],["intermediate",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/comb/comb_nonblocking.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":1,"state":"ProcStateRunning"}]
+
+===== examples/comb/selftrigger_loop1.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":1,"state":"ProcStateRunning"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/comb/selftrigger_loop2.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/cont/cont_delay1.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    2
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   []
+
+===== examples/cont/cont_delay2.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    9
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/cont/cont_delay3.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    1
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   []
+
+===== examples/cont/cont_delay4.sv =====
+outcome: quiescent
+steps:   18
+status:  {"TAG":"Finished"}
+time:    12
+output:  "time = 0, a = x, b = 0\ntime = 2, a = 0, b = 0\ntime = 5, a = 0, b = 1\ntime = 6, a = 1, b = 1\ntime = 10, a = 1, b = 0\ntime = 12, a = 0, b = 0\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/cont/cont_delay5.sv =====
+outcome: quiescent
+steps:   12
+status:  {"TAG":"Finished"}
+time:    7
+output:  "time = 0, a = x, b = z\ntime = 1, a = 1, b = z\ntime = 5, a = 1, b = 0\ntime = 7, a = x, b = 0\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}],["b",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/cont/cont_nonblocking.sv =====
+outcome: quiescent
+steps:   8
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/cont/cont_tri.sv =====
+outcome: quiescent
+steps:   13
+status:  {"TAG":"Finished"}
+time:    4
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["cond",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitZ"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/cont/cont_tri_nested1.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["c1",{"TAG":"ValBit","_0":"BitZ"}],["c2",{"TAG":"ValBit","_0":"BitZ"}],["e1",{"TAG":"ValBit","_0":"BitZ"}],["e2",{"TAG":"ValBit","_0":"BitZ"}],["t1",{"TAG":"ValBit","_0":"BitZ"}],["t2",{"TAG":"ValBit","_0":"BitZ"}],["test1",{"TAG":"ValBit","_0":"BitX"}],["test2",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   [{"TAG":"ValBit","_0":"BitX"},{"TAG":"ValBit","_0":"BitX"}]
+procs:   []
+
+===== examples/cont/cont_tri_nested2.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}],["b",{"TAG":"ValBit","_0":"BitZ"}],["c",{"TAG":"ValBit","_0":"BitZ"}],["d",{"TAG":"ValBit","_0":"BitZ"}],["e",{"TAG":"ValBit","_0":"BitZ"}],["f",{"TAG":"ValBit","_0":"BitZ"}]]
+conts:   [{"TAG":"ValBit","_0":"BitX"},{"TAG":"ValBit","_0":"BitX"}]
+procs:   []
+
+===== examples/cont/cont_var1.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  "1\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/cont/cont_var2.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    1
+output:  "x\n1\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/assn_delay.sv =====
+outcome: quiescent
+steps:   11
+status:  {"TAG":"Finished"}
+time:    15
+output:  "time = 0, a = x, b = 0\ntime = 5, a = x, b = 1\ntime = 10, a = 0, b = 1\ntime = 15, a = 1, b = 1\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/delay_blocking1.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    7
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/delay_blocking2.sv =====
+outcome: quiescent
+steps:   10
+status:  {"TAG":"Finished"}
+time:    16
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/delay_nonblocking1.sv =====
+outcome: quiescent
+steps:   14
+status:  {"TAG":"Finished"}
+time:    4
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/delay_nonblocking2.sv =====
+outcome: quiescent
+steps:   11
+status:  {"TAG":"Finished"}
+time:    16
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/empty_delay1.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    1999
+output:  ""
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/delay/empty_delay2.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    1
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":1,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/exps1.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    0
+output:  "1\n2\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/exps2.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  "RUN\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/exps3.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  "RUN\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/exps4.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    0
+output:  "RUN\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/mintypmax.sv =====
+outcome: quiescent
+steps:   7
+status:  {"TAG":"Finished"}
+time:    3
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/wait1.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["v",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/delay/zero_delay.sv =====
+outcome: quiescent
+steps:   13
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitFalse"}],["c",{"TAG":"ValBit","_0":"BitFalse"}],["d",{"TAG":"ValBit","_0":"BitFalse"}],["e",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/empty.sv =====
+outcome: quiescent
+steps:   1
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     []
+conts:   []
+procs:   []
+
+===== examples/end/final1.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/end/final2.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/end/final_cont.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  "x\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   [{"TAG":"ValBit","_0":"BitX"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/end/final_nonblocking.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/end/final_order.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/end/finish_finish.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    0
+output:  ""
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/end/icarus.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    0
+output:  ""
+env:     [["x",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":1,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateRunning"},{"pc":0,"state":"ProcStateRunning"}]
+
+===== examples/end/monitor_final.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  "x\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/end/monitor_finish.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    0
+output:  "x\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/init/net_init1.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  "z\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitZ"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/net_init2.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  "x\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/net_init3.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  "z\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitZ"}],["b",{"TAG":"ValBit","_0":"BitZ"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/net_init4.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = x for time 0\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   [{"TAG":"ValBit","_0":"BitX"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/net_init5.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  "z\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitZ"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/net_init6.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    5
+output:  "x at time = 0\n0 at time = 5\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/net_init7.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    6
+output:  "x at time = 0\n0 at time = 6\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"},{"TAG":"ValBit","_0":"BitZ"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/net_init8.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    5
+output:  "x at time = 0\n0 at time = 5\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"},{"TAG":"ValBit","_0":"BitZ"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/var_init1.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = 0\nb = 0\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["b",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/init/var_init2.sv =====
+outcome: quiescent
+steps:   1
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   []
+
+===== examples/init/var_init3.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    800
+output:  ""
+env:     [["bar",{"TAG":"ValBit","_0":"BitFalse"}],["clock",{"TAG":"ValBit","_0":"BitFalse"}],["foo",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":1,"state":"ProcStateRunning"}]
+
+===== examples/invalid/always_comb_delay1.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Time control not allowed inside always_comb
+
+===== examples/invalid/always_comb_delay2.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Delayed assignments not allowed inside always_comb
+
+===== examples/invalid/always_comb_delay3.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Event control not allowed inside always_comb
+
+===== examples/invalid/always_net.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Undefined var: a
+
+===== examples/invalid/cont_var1.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Not allowed to write continuously to variable with initialisation: a
+
+===== examples/invalid/cont_var2.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Not allowed to write continuously to already claimed variable: a
+
+===== examples/invalid/cont_var3.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Cannot write to claimed variable: a
+
+===== examples/invalid/cont_var4.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Not allowed to write continuously to already claimed variable: a
+
+===== examples/invalid/display.sv =====
+outcome: rejected
+error:   Compiler.CompileError: Invalid format (%b)
+
+===== examples/invalid/final_delay.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Time control not allowed inside final
+
+===== examples/invalid/new_style_always1.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Cannot write to claimed variable: a
+
+===== examples/invalid/new_style_always2.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Cannot write to claimed variable: a
+
+===== examples/invalid/new_style_always3.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/invalid/var_net.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Name collision: a
+
+===== examples/invalid/var_var.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Name collision: a
+
+===== examples/latch/always_latch_same_as_always_comb.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["ck",{"TAG":"ValBit","_0":"BitTrue"}],["d",{"TAG":"ValBit","_0":"BitFalse"}],["q",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/latch/latch_gatelevel.sv =====
+outcome: quiescent
+steps:   22
+status:  {"TAG":"Finished"}
+time:    3
+output:  "S = 0, R = 1, Q = 0, Qbar = 1\nS = 0, R = 0, Q = 0, Qbar = 1\nS = 1, R = 0, Q = 1, Qbar = 0\nS = 0, R = 0, Q = 1, Qbar = 0\n"
+env:     [["Q",{"TAG":"ValBit","_0":"BitTrue"}],["Qbar",{"TAG":"ValBit","_0":"BitFalse"}],["R",{"TAG":"ValBit","_0":"BitFalse"}],["S",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/always_ff_test.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}],["b",{"TAG":"ValBit","_0":"BitX"}],["clk",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":1,"state":"ProcStateWaiting"}]
+
+===== examples/misc/display_empty1.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  " \n"
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/display_empty2.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  "foo bar\n"
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/monitor1.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    10
+output:  "a = 0 at time 0\na = z at time 10\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitZ"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/monitor2.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = x\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/monitor3.sv =====
+outcome: quiescent
+steps:   2
+status:  {"TAG":"Finished"}
+time:    0
+output:  "0\n"
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/monitor4.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    10
+output:  "2\n3\n"
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/xif.sv =====
+outcome: quiescent
+steps:   3
+status:  {"TAG":"Finished"}
+time:    0
+output:  "Second branch\n"
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/misc/xprop.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}],["b",{"TAG":"ValBit","_0":"BitX"}],["c",{"TAG":"ValBit","_0":"BitX"}],["d",{"TAG":"ValBit","_0":"BitFalse"}],["e",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitX"},{"TAG":"ValBit","_0":"BitX"},{"TAG":"ValBit","_0":"BitFalse"},{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   []
+
+===== examples/schedule/always_initial.sv =====
+outcome: quiescent
+steps:   11
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = 1, b = 1, c = 1\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}],["c",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":1,"state":"ProcStateWaiting"},{"pc":1,"state":"ProcStateWaiting"},{"pc":1,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/schedule/clk_inp_race1.sv =====
+outcome: quiescent
+steps:   18
+status:  {"TAG":"Finished"}
+time:    1
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["clk",{"TAG":"ValBit","_0":"BitTrue"}],["d",{"TAG":"ValBit","_0":"BitTrue"}],["q1",{"TAG":"ValBit","_0":"BitFalse"}],["q2",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/schedule/clk_inp_race2.sv =====
+outcome: quiescent
+steps:   14
+status:  {"TAG":"Finished"}
+time:    1
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}],["clk",{"TAG":"ValBit","_0":"BitTrue"}],["d",{"TAG":"ValBit","_0":"BitTrue"}],["q",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/schedule/read_clk_after_posedge.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running","_0":0}
+time:    667
+output:  "1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n"
+env:     [["clk",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateRunning"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/seq/double_wait_blocking.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/seq/double_wait_nonblocking.sv =====
+outcome: quiescent
+steps:   12
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":1,"state":"ProcStateWaiting"}]
+
+===== examples/seq/nonblocking1.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/seq/nonblocking2.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/seq/nonblocking3.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/seq/nonblocking4.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/seq/seq_cycle.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running","_0":2}
+time:    615
+output:  ""
+env:     [["clk",{"TAG":"ValBit","_0":"BitTrue"}],["q0",{"TAG":"ValBit","_0":"BitTrue"}],["q1",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateRunning"}]
+
+===== examples/seq/swap.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitX"}],["b",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/Chen/ex521_after.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    0
+output:  "different\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitFalse"}],["c1",{"TAG":"ValBit","_0":"BitX"}],["c2",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Chen/ex521_before.sv =====
+outcome: quiescent
+steps:   12
+status:  {"TAG":"Finished"}
+time:    0
+output:  "same\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitFalse"}],["c1",{"TAG":"ValBit","_0":"BitFalse"}],["c2",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/Chen/readme.sv =====
+outcome: quiescent
+steps:   1
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     []
+conts:   []
+procs:   []
+
+===== examples/xx_more/Cummings/comb_in_seq.sv =====
+outcome: quiescent
+steps:   18
+status:  {"TAG":"Finished"}
+time:    3
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}],["c",{"TAG":"ValBit","_0":"BitFalse"}],["clk",{"TAG":"ValBit","_0":"BitTrue"}],["d",{"TAG":"ValBit","_0":"BitTrue"}],["q",{"TAG":"ValBit","_0":"BitTrue"}],["rst_n",{"TAG":"ValBit","_0":"BitTrue"}],["y",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/Cummings/pipeb3.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    666
+output:  ""
+env:     [["clk",{"TAG":"ValBit","_0":"BitFalse"}],["inp",{"TAG":"ValBit","_0":"BitTrue"}],["q1",{"TAG":"ValBit","_0":"BitTrue"}],["q2",{"TAG":"ValBit","_0":"BitTrue"}],["q3",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Cummings/pipen1.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    571
+output:  ""
+env:     [["clk",{"TAG":"ValBit","_0":"BitTrue"}],["inp",{"TAG":"ValBit","_0":"BitTrue"}],["q1",{"TAG":"ValBit","_0":"BitTrue"}],["q2",{"TAG":"ValBit","_0":"BitTrue"}],["q3",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Cummings/pipen3.sv =====
+outcome: step-limit
+steps:   4000
+status:  {"TAG":"Running"}
+time:    499
+output:  ""
+env:     [["clk",{"TAG":"ValBit","_0":"BitTrue"}],["inp",{"TAG":"ValBit","_0":"BitTrue"}],["q1",{"TAG":"ValBit","_0":"BitTrue"}],["q2",{"TAG":"ValBit","_0":"BitTrue"}],["q3",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Icarus/declaration.sv =====
+outcome: rejected
+error:   Elaborator.ElaboratorError: Undefined var: foo
+
+===== examples/xx_more/Icarus/readme.sv =====
+outcome: quiescent
+steps:   1
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     []
+conts:   []
+procs:   []
+
+===== examples/xx_more/Icarus/scheduling.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    1
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}],["q",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/Meredith/fig5_netassign1.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["r",{"TAG":"ValBit","_0":"BitTrue"}],["w",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/Meredith/fig5_netassign2.sv =====
+outcome: quiescent
+steps:   7
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["r",{"TAG":"ValBit","_0":"BitTrue"}],["w",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/Meredith/fig6_propagation_loop.sv =====
+outcome: quiescent
+steps:   11
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    10
+output:  "x = 0\n"
+env:     [["x",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":4,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Meredith/fig7_net_assignment.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    0
+output:  "posedge x\n"
+env:     [["x",{"TAG":"ValBit","_0":"BitTrue"}],["y",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Meredith/fig7_net_assignment_fix.sv =====
+outcome: quiescent
+steps:   15
+status:  {"TAG":"Finished"}
+time:    0
+output:  "posedge x\n"
+env:     [["x",{"TAG":"ValBit","_0":"BitTrue"}],["y",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Meredith/fig9_finish.sv =====
+outcome: quiescent
+steps:   13
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    100
+output:  "25\n50\n75\n"
+env:     []
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":1,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Meredith/readme.sv =====
+outcome: quiescent
+steps:   1
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     []
+conts:   []
+procs:   []
+
+===== examples/xx_more/Sagdeo/ex4_1.sv =====
+outcome: quiescent
+steps:   30
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    200
+output:  "Sim Time=0 i1=x i2=x i3=x i4=x o1=x o2=x o3=x\nSim Time=25 i1=1 i2=x i3=x i4=x o1=x o2=x o3=x\nSim Time=50 i1=1 i2=0 i3=x i4=x o1=x o2=x o3=x\nSim Time=52 i1=1 i2=0 i3=x i4=x o1=0 o2=x o3=x\nSim Time=75 i1=1 i2=0 i3=1 i4=x o1=0 o2=x o3=x\nSim Time=100 i1=1 i2=0 i3=1 i4=1 o1=0 o2=x o3=x\nSim Time=102 i1=1 i2=0 i3=1 i4=1 o1=0 o2=1 o3=1\n"
+env:     [["i1",{"TAG":"ValBit","_0":"BitTrue"}],["i2",{"TAG":"ValBit","_0":"BitFalse"}],["i3",{"TAG":"ValBit","_0":"BitTrue"}],["i4",{"TAG":"ValBit","_0":"BitTrue"}],["o1",{"TAG":"ValBit","_0":"BitFalse"}],["o2",{"TAG":"ValBit","_0":"BitTrue"}],["o3",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"},{"TAG":"ValBit","_0":"BitTrue"},{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":10,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Sagdeo/ex4_4.sv =====
+outcome: quiescent
+steps:   12
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    13
+output:  "Time = 0 out = x in1=x in2=x\nTime = 1 out = x in1=1 in2=x\nTime = 3 out = x in1=1 in2=1\nTime = 8 out = 1 in1=1 in2=1\n"
+env:     [["in1",{"TAG":"ValBit","_0":"BitTrue"}],["in2",{"TAG":"ValBit","_0":"BitTrue"}],["out",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":6,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Sagdeo/ex4_5.sv =====
+outcome: quiescent
+steps:   15
+status:  {"TAG":"Finished","_0":{"TAG":"ValBit","_0":"BitTrue"}}
+time:    15
+output:  "Time = 0 out = x in1=x in2=x\nTime = 1 out = x in1=1 in2=x\nTime = 3 out = x in1=1 in2=1\nTime = 5 out = x in1=0 in2=1\nTime = 10 out = 0 in1=0 in2=1\n"
+env:     [["in1",{"TAG":"ValBit","_0":"BitFalse"}],["in2",{"TAG":"ValBit","_0":"BitTrue"}],["out",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   [{"TAG":"ValBit","_0":"BitFalse"}]
+procs:   [{"pc":8,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/Sagdeo/ex4_nondet.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    6
+output:  "rega at time = 6 is 0\n"
+env:     [["rega",{"TAG":"ValBit","_0":"BitFalse"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/paper/interleave1.sv =====
+outcome: quiescent
+steps:   4
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/paper/interleave2.sv =====
+outcome: quiescent
+steps:   6
+status:  {"TAG":"Finished"}
+time:    0
+output:  ""
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateWaiting"},{"pc":0,"state":"ProcStateFinished"}]
+
+===== examples/xx_more/paper/interleave3.sv =====
+outcome: quiescent
+steps:   9
+status:  {"TAG":"Finished"}
+time:    0
+output:  "a = 1\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   []
+procs:   [{"pc":0,"state":"ProcStateFinished"},{"pc":0,"state":"ProcStateWaiting"}]
+
+===== examples/xx_more/paper/interleave4.sv =====
+outcome: quiescent
+steps:   5
+status:  {"TAG":"Finished"}
+time:    0
+output:  "b = x\nb = x\n"
+env:     [["a",{"TAG":"ValBit","_0":"BitTrue"}],["b",{"TAG":"ValBit","_0":"BitTrue"}]]
+conts:   [{"TAG":"ValBit","_0":"BitTrue"}]
+procs:   [{"pc":0,"state":"ProcStateFinished"}]

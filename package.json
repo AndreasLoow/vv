@@ -9,7 +9,9 @@
     "res:dev": "rescript -w",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node test/run.mjs",
+    "test:update": "node test/run.mjs --update"
   },
   "dependencies": {
     "@rescript/react": "^0.15.0",
