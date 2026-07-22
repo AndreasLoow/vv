@@ -1,5 +1,12 @@
 @module("./parser") external parse: string => AstParse.parse_result = "parse"
 
+// Monaco editor, wrapped in editor.mjs. `editor` is opaque here -- the only
+// things ReScript does with the handle are push a new buffer in and dispose it.
+type editor
+@module("./editor") external createEditor: (Dom.element, string, string => unit) => editor = "createEditor"
+@module("./editor") external setEditorValue: (editor, string) => unit = "setValue"
+@module("./editor") external disposeEditor: editor => unit = "dispose"
+
 open Verilog
 
 @react.component
@@ -41,6 +48,21 @@ let make = () => {
 
   let (parseState, setParseState) = React.useState(_ => Belt.Map.String.getExn(Templates.templates, "empty.sv"))
 
+  // The Monaco instance owns the buffer; parseState mirrors it so that the
+  // Parse button and the template dropdown keep working as before.
+  let editorNode = React.useRef(Nullable.null)
+  let editorRef = React.useRef(Nullable.null)
+
+  React.useEffect0(() => {
+   switch Nullable.toOption(editorNode.current) {
+   | Some(node) =>
+     let ed = createEditor(node, Belt.Map.String.getExn(Templates.templates, "empty.sv"), v => setParseState(_ => v))
+     editorRef.current = Nullable.make(ed)
+     Some(() => disposeEditor(ed))
+   | None => None
+   }
+  })
+
   let handle_parse = (_e) => {
    let p = parse(parseState)
    //Js.log(p)
@@ -60,14 +82,15 @@ let make = () => {
    }
   }
 
-  let handle_parse_change = (e) => {
-   setParseState(_ => ReactEvent.Form.target(e)["value"])
-   ReactEvent.Form.preventDefault(e)
-  }
-
   let handle_template_change = (e) => {
    let val = ReactEvent.Form.target(e)["value"]
-   setParseState(_ => Belt.Map.String.getExn(Templates.templates, val))
+   let src = Belt.Map.String.getExn(Templates.templates, val)
+   setParseState(_ => src)
+   // The change originates outside the editor, so push it into the buffer.
+   switch Nullable.toOption(editorRef.current) {
+   | Some(ed) => setEditorValue(ed, src)
+   | None => ()
+   }
    ReactEvent.Form.preventDefault(e)
   }
 
@@ -135,7 +158,7 @@ let make = () => {
      </select>
      </div>
      <div className="mb-2">
-     <textarea className="form-control font-monospace" rows={20} cols={70} value={ parseState } onChange={ handle_parse_change } />
+     <div id="editor" ref={ReactDOM.Ref.domRef(editorNode)} />
      </div>
      <div>
      <button className="btn btn-warning" onClick={ handle_parse }>{React.string("Parse")}</button>

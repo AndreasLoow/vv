@@ -21,30 +21,28 @@
  height: 1px;
 }
 
-/* Bootstrap's .form-control forces width:100%, which both ignores `cols`
-   and defeats the browser's drag-resize handle. Sizing the textarea
-   intrinsically instead lets it set the width of the first column, and
-   lets the user drag it wider. */
-#main-table textarea.form-control {
- width: auto;
+/* Monaco needs an explicitly sized container. Keeping `resize` here (rather
+   than on the old textarea) preserves the drag-to-resize behaviour: the
+   editor is created with automaticLayout, so it follows the container. */
+#editor {
+ width: 46rem;
+ height: 32rem;
+ max-width: 100%;
  resize: both;
-}
-
-/* Bootstrap sets `code` and `pre` to .875em because monospace faces read
-   optically larger than the UI font at the same nominal size. Its
-   `.font-monospace` utility only sets the family, so these two have to opt
-   into the size themselves -- otherwise they sit at 1rem and look oversized
-   next to the <pre> in the Output card, which Bootstrap styles directly. */
-#main-table textarea.form-control,
-#code-render {
- font-size: .875em;
+ overflow: hidden;
+ border: 1px solid var(--bs-border-color);
+ border-radius: var(--bs-border-radius);
 }
 
 /* The normalised-module rendering is preformatted text built from React
-   nodes, so it needs explicit monospace + whitespace handling. */
+   nodes, so it needs explicit monospace + whitespace handling. The .875em
+   matches what Bootstrap applies to `code` and `pre` -- monospace faces read
+   optically larger than the UI font at the same nominal size -- so this
+   panel lines up with the <pre> in the Output card. */
 #code-render {
  font-family: var(--bs-font-monospace);
  white-space: pre;
+ font-size: .875em;
 }
 
 .comment {
